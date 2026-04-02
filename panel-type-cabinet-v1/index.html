@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>板式柜体参数化设计辅助系统 V1.0</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ========== 系统标题区 ========== -->
+    <header class="system-header">
+        <div class="header-content">
+            <div class="system-logo">
+                <span class="logo-icon">柜</span>
+            </div>
+            <div class="system-title">
+                <h1>板式柜体参数化设计辅助系统</h1>
+                <p class="subtitle">Cabinet Parametric Design Assistant System</p>
+            </div>
+            <div class="system-version">
+                <span class="version-label">版本</span>
+                <span class="version-number">V1.0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== 主功能区 ========== -->
+    <main class="main-container">
+        <!-- 第一行：参数输入 + 结构预览 -->
+        <div class="workspace-row">
+            <!-- 模块一：参数输入区 -->
+            <section class="module input-module">
+                <div class="module-header">
+                    <span class="module-number">01</span>
+                    <h2>柜体参数输入</h2>
+                    <span class="module-hint">请输入柜体基本参数</span>
+                </div>
+                <div class="module-body">
+                    <form id="params-form">
+                        <!-- 尺寸参数组 -->
+                        <fieldset class="param-group">
+                            <legend>尺寸参数</legend>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label for="width">柜体宽度</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="width" name="width" value="800" min="1">
+                                        <span class="unit">mm</span>
+                                    </div>
+                                </div>
+                                <div class="form-item">
+                                    <label for="height">柜体高度</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="height" name="height" value="2000" min="1">
+                                        <span class="unit">mm</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label for="depth">柜体深度</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="depth" name="depth" value="600" min="1">
+                                        <span class="unit">mm</span>
+                                    </div>
+                                </div>
+                                <div class="form-item">
+                                    <label for="thickness">板材厚度</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="thickness" name="thickness" value="18" min="1">
+                                        <span class="unit">mm</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- 配置参数组 -->
+                        <fieldset class="param-group">
+                            <legend>配置参数</legend>
+                            <div class="form-row">
+                                <div class="form-item">
+                                    <label for="shelves">层板数量</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="shelves" name="shelves" value="3" min="0">
+                                        <span class="unit">块</span>
+                                    </div>
+                                </div>
+                                <div class="form-item">
+                                    <label for="doors">柜门数量</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="doors" name="doors" value="2" min="0">
+                                        <span class="unit">扇</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-row single">
+                                <div class="form-item">
+                                    <label for="drawers">抽屉数量</label>
+                                    <div class="input-wrapper">
+                                        <input type="number" id="drawers" name="drawers" value="0" min="0">
+                                        <span class="unit">个</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+
+                        <!-- 操作按钮组 -->
+                        <div class="action-buttons">
+                            <button type="button" id="btn-generate" class="btn btn-primary">
+                                <span class="btn-icon">▶</span>生成方案
+                            </button>
+                            <button type="button" id="btn-reset" class="btn btn-secondary">
+                                <span class="btn-icon">↺</span>重置参数
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- 模块二：结构预览区 -->
+            <section class="module preview-module">
+                <div class="module-header">
+                    <span class="module-number">02</span>
+                    <h2>柜体结构预览</h2>
+                    <span class="module-hint">正视图示意</span>
+                </div>
+                <div class="module-body">
+                    <div class="canvas-wrapper">
+                        <canvas id="preview-canvas" width="380" height="480"></canvas>
+                    </div>
+                    <div class="preview-legend" id="preview-legend">
+                        <p class="legend-title">图例说明</p>
+                        <div class="legend-items">
+                            <span class="legend-item"><i class="legend-color" style="background:#ecf0f1"></i>板材区域</span>
+                            <span class="legend-item"><i class="legend-color" style="background:#3498db"></i>层板分隔</span>
+                            <span class="legend-item"><i class="legend-color" style="background:#27ae60"></i>门板分隔</span>
+                            <span class="legend-item"><i class="legend-color" style="background:#e74c3c"></i>抽屉区域</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 第二行：校核提示 + 板件清单 -->
+        <div class="workspace-row">
+            <!-- 模块三：校核提示区 -->
+            <section class="module message-module">
+                <div class="module-header">
+                    <span class="module-number">03</span>
+                    <h2>参数校核提示</h2>
+                    <span class="module-hint">系统自动检测</span>
+                </div>
+                <div class="module-body">
+                    <div id="message-content" class="message-list">
+                        <p class="empty-message">请输入参数后点击"生成方案"进行校核计算</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 模块四：板件清单区 -->
+            <section class="module output-module">
+                <div class="module-header">
+                    <span class="module-number">04</span>
+                    <h2>板件清单输出</h2>
+                    <span class="module-hint">自动生成板件信息</span>
+                </div>
+                <div class="module-body">
+                    <div class="table-wrapper">
+                        <table id="parts-table">
+                            <thead>
+                                <tr>
+                                    <th width="50">序号</th>
+                                    <th width="100">板件名称</th>
+                                    <th width="90">长度(mm)</th>
+                                    <th width="90">宽度(mm)</th>
+                                    <th width="60">数量</th>
+                                    <th>说明</th>
+                                </tr>
+                            </thead>
+                            <tbody id="parts-tbody">
+                                <tr class="empty-row">
+                                    <td colspan="6">暂无数据，请先生成方案</td>
+                                </tr>
+                            </tbody>
+                            <tfoot id="parts-tfoot" class="hidden">
+                                <tr class="summary-row">
+                                    <td colspan="4"><strong>板件合计</strong></td>
+                                    <td id="total-count"><strong>0</strong></td>
+                                    <td id="total-types">共 0 种板件</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ========== 系统页脚 ========== -->
+    <footer class="system-footer">
+        <div class="footer-content">
+            <p class="copyright">板式柜体参数化设计辅助系统 V1.0</p>
+            <p class="tech-info">技术实现：HTML5 + CSS3 + JavaScript | 运行环境：现代浏览器</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

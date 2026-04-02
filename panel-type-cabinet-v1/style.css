@@ -1,0 +1,556 @@
+/**
+ * 板式柜体参数化设计辅助系统 V1.0
+ * 样式文件
+ * 说明：定义系统界面布局、组件样式
+ */
+
+/* ========== 全局重置 ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body {
+    font-family: "Microsoft YaHei", "微软雅黑", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #333;
+    background-color: #e8ecf1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ========== 系统标题区 ========== */
+.system-header {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: #fff;
+    padding: 0 20px;
+    height: 70px;
+    border-bottom: 3px solid #3498db;
+}
+
+.header-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.system-logo {
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: #3498db;
+    border-radius: 8px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.system-title {
+    flex: 1;
+}
+
+.system-title h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.system-title .subtitle {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 2px;
+    letter-spacing: 0.5px;
+}
+
+.system-version {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 16px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 6px;
+}
+
+.version-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.6);
+}
+
+.version-number {
+    font-size: 18px;
+    font-weight: bold;
+    color: #3498db;
+}
+
+/* ========== 主功能区 ========== */
+.main-container {
+    flex: 1;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.workspace-row {
+    display: flex;
+    gap: 20px;
+}
+
+/* ========== 模块通用样式 ========== */
+.module {
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    border: 1px solid #dce0e6;
+    overflow: hidden;
+}
+
+.module-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f8f9fb;
+    border-bottom: 1px solid #dce0e6;
+}
+
+.module-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: #3498db;
+    color: #fff;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.module-header h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #2c3e50;
+}
+
+.module-hint {
+    font-size: 12px;
+    color: #95a5a6;
+    margin-left: auto;
+}
+
+.module-body {
+    padding: 16px;
+}
+
+/* ========== 参数输入模块 ========== */
+.input-module {
+    flex: 0 0 360px;
+}
+
+.param-group {
+    border: 1px solid #e8ecf1;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.param-group:last-of-type {
+    margin-bottom: 16px;
+}
+
+.param-group legend {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3498db;
+    padding: 0 8px;
+}
+
+.form-row {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.form-row:last-child {
+    margin-bottom: 0;
+}
+
+.form-row.single {
+    justify-content: flex-start;
+}
+
+.form-row.single .form-item {
+    flex: 0 0 calc(50% - 6px);
+}
+
+.form-item {
+    flex: 1;
+}
+
+.form-item label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 1px solid #dce0e6;
+    border-radius: 4px;
+    background: #fff;
+    transition: border-color 0.2s;
+}
+
+.input-wrapper:focus-within {
+    border-color: #3498db;
+}
+
+.input-wrapper input {
+    flex: 1;
+    height: 32px;
+    padding: 0 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    color: #333;
+}
+
+.input-wrapper input::-webkit-inner-spin-button {
+    opacity: 0;
+}
+
+.input-wrapper .unit {
+    padding: 0 10px;
+    font-size: 12px;
+    color: #95a5a6;
+    border-left: 1px solid #dce0e6;
+    background: #f8f9fb;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border-radius: 0 3px 3px 0;
+}
+
+/* 操作按钮 */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    flex: 1;
+    height: 40px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: all 0.2s;
+}
+
+.btn-icon {
+    font-size: 12px;
+}
+
+.btn-primary {
+    background: #3498db;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background: #2980b9;
+}
+
+.btn-secondary {
+    background: #95a5a6;
+    color: #fff;
+}
+
+.btn-secondary:hover {
+    background: #7f8c8d;
+}
+
+/* ========== 结构预览模块 ========== */
+.preview-module {
+    flex: 1;
+}
+
+.canvas-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fafbfc;
+    border: 1px solid #e8ecf1;
+    border-radius: 6px;
+    padding: 10px;
+}
+
+#preview-canvas {
+    background: #fff;
+    border: 1px solid #dce0e6;
+    border-radius: 4px;
+}
+
+.preview-legend {
+    margin-top: 12px;
+    padding: 10px;
+    background: #f8f9fb;
+    border-radius: 6px;
+}
+
+.legend-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #666;
+}
+
+.legend-color {
+    display: inline-block;
+    width: 16px;
+    height: 4px;
+    border-radius: 2px;
+}
+
+/* ========== 校核提示模块 ========== */
+.message-module {
+    flex: 0 0 320px;
+}
+
+.message-list {
+    min-height: 120px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.empty-message {
+    color: #95a5a6;
+    text-align: center;
+    padding: 40px 20px;
+    font-size: 13px;
+}
+
+.message-list ul {
+    list-style: none;
+}
+
+.message-list li {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    border-radius: 4px;
+    font-size: 13px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+.message-list li::before {
+    content: "●";
+    flex-shrink: 0;
+}
+
+.message-list li.success {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.message-list li.success::before {
+    color: #4caf50;
+}
+
+.message-list li.warning {
+    background: #fff3e0;
+    color: #e65100;
+}
+
+.message-list li.warning::before {
+    color: #ff9800;
+}
+
+.message-list li.error {
+    background: #ffebee;
+    color: #c62828;
+}
+
+.message-list li.error::before {
+    color: #f44336;
+}
+
+/* ========== 板件清单模块 ========== */
+.output-module {
+    flex: 1;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+    max-height: 280px;
+    overflow-y: auto;
+}
+
+#parts-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+#parts-table th,
+#parts-table td {
+    padding: 10px 8px;
+    text-align: center;
+    border: 1px solid #e8ecf1;
+}
+
+#parts-table th {
+    background: #f8f9fb;
+    font-weight: 600;
+    color: #2c3e50;
+    position: sticky;
+    top: 0;
+}
+
+#parts-table tbody tr:nth-child(even) {
+    background: #fafbfc;
+}
+
+#parts-table tbody tr:hover {
+    background: #e3f2fd;
+}
+
+.empty-row td {
+    color: #95a5a6;
+    padding: 30px;
+}
+
+#parts-table tfoot {
+    border-top: 2px solid #3498db;
+}
+
+#parts-table tfoot.hidden {
+    display: none;
+}
+
+.summary-row td {
+    background: #f8f9fb;
+    font-size: 13px;
+}
+
+.summary-row strong {
+    color: #2c3e50;
+}
+
+/* ========== 系统页脚 ========== */
+.system-footer {
+    background: #2c3e50;
+    color: #fff;
+    padding: 12px 20px;
+    margin-top: auto;
+}
+
+.footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.copyright {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.tech-info {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+}
+
+/* ========== 响应式布局 ========== */
+@media screen and (max-width: 1100px) {
+    .workspace-row {
+        flex-direction: column;
+    }
+
+    .input-module,
+    .message-module {
+        flex: none;
+    }
+
+    .footer-content {
+        flex-direction: column;
+        gap: 4px;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .system-header {
+        height: auto;
+        padding: 12px 15px;
+    }
+
+    .header-content {
+        flex-wrap: wrap;
+    }
+
+    .system-title h1 {
+        font-size: 16px;
+    }
+
+    .system-version {
+        display: none;
+    }
+
+    .form-row {
+        flex-direction: column;
+    }
+
+    .form-row.single .form-item {
+        flex: none;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+    }
+
+    .legend-items {
+        gap: 10px;
+    }
+}
